@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure Attendance | Evaluation of Academic Performance of Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background: #EE8D1A;
+            color: white;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 1000px;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            width: 100%;
+        }
+        .form-container {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        label {
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #EE8D1A;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #d57b17;
+        }
+        .image-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .footer {
+            background: #333;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+        .back-btn {
+            text-decoration: none;
+            background: #EE8D1A;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .back-btn:hover {
+            background: #d57b17;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Configure Attendance | Evaluation of Academic Performance of Students
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Form Section -->
+            <div class="form-container">
+                <h2>Student Attendance & Performance Indicators</h2>
+                <form method="POST">
+                    <label for="student_id">Select Student ID:</label>
+                    <select name="student_id" id="student_id">
+                        <option value="all">All Students</option>
+                        {% for id in student_ids %}
+                            <option value="{{ id }}">{{ id }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Predict</button>
+                </form>
+            </div>
+
+            <!-- Image Section -->
+            {% if img_url %}
+            <div class="image-container">
+                <h3>Predicted Performance</h3>
+                <img src="data:image/png;base64,{{ img_url }}" alt="Histogram">
+                {% if show_labels %}
+                    <p class="labels">{{ labels }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <a href="/admin_dashboard" class="back-btn">Back to Dashboard</a>
+
+    <footer class="footer">
+        &copy; 2025 Evaluation of Academic Performance of Students. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

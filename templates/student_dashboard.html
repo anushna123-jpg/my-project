@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Evaluation of Academic Performance of Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background: #EE8D1A;
+            color: white;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .dashboard-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        p {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .student-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .student-menu a {
+            display: block;
+            text-decoration: none;
+            background: #EE8D1A;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .student-menu a:hover {
+            background: #d57b17;
+        }
+        .logout {
+            margin-top: 15px;
+            background: #c0392b !important;
+        }
+        .logout:hover {
+            background: #a93226 !important;
+        }
+        .footer {
+            background: #333;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Student Dashboard | Evaluation of Academic Performance of Students
+    </header>
+
+    <main>
+        <div class="dashboard-box">
+            <h2>Welcome, Student</h2>
+            <p>Student ID: {{ student_id }}</p>
+            <div class="student-menu">
+                <a href="/student/attendance_performance">View Attendance & Performance</a>
+                <a href="/student/predicted_grades">Assess Predicted Grades</a>
+                <a href="/student/academic_progress">Track Academic Progress</a>
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 Evaluation of Academic Performance of Students. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

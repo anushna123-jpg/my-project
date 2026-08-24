@@ -1,0 +1,110 @@
+<!-- templates/student_attendance_performance.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance & Performance | Evaluation of Academic Performance of Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background: #EE8D1A;
+            color: white;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 800px;
+        }
+        h2, h3 {
+            color: #333;
+        }
+        .graph-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+        }
+        img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .footer {
+            background: #333;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+        .back-btn {
+            text-decoration: none;
+            background: #EE8D1A;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .back-btn:hover {
+            background: #d57b17;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Attendance & Performance | Evaluation of Academic Performance of Students
+    </header>
+
+    <main>
+        <h2>Attendance & Performance Overview</h2>
+
+        {% if categories and values %}
+            <div class="graph-container">
+                <h3>Performance Trend</h3>
+                <img src="data:image/png;base64,{{ graph_url }}" alt="Attendance & Performance Line Graph">
+            </div>
+        {% else %}
+            <p>No attendance and performance data available.</p>
+        {% endif %}
+
+        <a href="/student_dashboard" class="back-btn">Back to Dashboard</a>
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 Evaluation of Academic Performance of Students. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

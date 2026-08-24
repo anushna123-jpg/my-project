@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance</title>
+</head>
+<body>
+    <h2>Student Performance</h2>
+    {% if performance %}
+        <p><strong>Attendance:</strong> {{ performance[1] }}%</p>
+        <p><strong>Mid Exam Marks:</strong> {{ performance[2] }}</p>
+        <p><strong>Quiz Marks:</strong> {{ performance[3] }}</p>
+        <p><strong>Assignment Marks:</strong> {{ performance[4] }}</p>
+        <p><strong>Final Exam Marks:</strong> {{ performance[5] }}</p>
+        <p><strong>Total Marks:</strong> {{ performance[6] }}</p>
+        <p><strong>GPA:</strong> {{ performance[7] }}</p>
+    {% else %}
+        <p>No performance data available.</p>
+    {% endif %}
+    <br>
+    <a href="/student_dashboard">Back to Dashboard</a>
+</body>
+</html>

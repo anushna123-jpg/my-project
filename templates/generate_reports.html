@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Reports | Evaluation of Academic Performance of Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background: #EE8D1A;
+            color: white;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 95%;
+            max-width: 1200px;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .form-container, .graphs, .table-container {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #EE8D1A;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #d57b17;
+        }
+        .graphs img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .table-container {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid rgb(0, 0, 0);
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #EE8D1A;
+            color: white;
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .buttons button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        .footer {
+            background: #333;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+        .back-btn {
+            text-decoration: none;
+            background: #EE8D1A;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .back-btn:hover {
+            background: #d57b17;
+        }
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .form-container, .graphs, .table-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Generate Reports | Evaluation of Academic Performance of Students
+    </header>
+<h2>Generate Student Performance Reports</h2>
+    <main>
+        <!-- <h2>Generate Student Performance Reports</h2> -->
+
+        <div class="container">
+            <!-- Form Section -->
+            <div class="form-container">
+                <form method="POST">
+                    <label for="student_id">Select Student ID:</label>
+                    <select name="student_id" id="student_id">
+                        <option value="all">All Students</option>
+                        {% for id in student_ids %}
+                            <option value="{{ id }}">{{ id }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Generate Report</button>
+                </form>
+            </div>
+
+            <!-- Graphs Section -->
+            {% if img_url and pie_chart_url %}
+            <div class="graphs">
+                <h3>Performance Report</h3>
+                <img src="data:image/png;base64,{{ img_url }}" alt="Bar Chart">
+                <!-- <img src="data:image/png;base64,{{ pie_chart_url }}" alt="Pie Chart"> -->
+            </div>
+            {% endif %}
+
+            <!-- Table Section -->
+            {% if report_data %}
+            <div class="table-container">
+                <h3>Predicted Scores</h3>
+                <table>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Predicted Score</th>
+                    </tr>
+                    {% for student, score in report_data %}
+                    <tr>
+                        <td>{{ student }}</td>
+                        <td>{{ score|round(2) }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="buttons">
+            <button onclick="printPage()">Print Report</button>
+        </div>
+    </main>
+
+    <a href="/admin_dashboard" class="back-btn">Back to Dashboard</a>
+
+    <footer class="footer">
+        &copy; 2025 Evaluation of Academic Performance of Students. All Rights Reserved.
+    </footer>
+
+    <script>
+        function printPage() {
+            window.print();
+        }
+    </script>
+
+</body>
+</html>

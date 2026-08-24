@@ -1,0 +1,10 @@
+pip install Flask==2.0.3
+pip install Flask_MySQLdb==1.0.1
+pip install joblib==1.3.2
+pip install matplotlib==3.10.1
+pip install numpy==1.25.2
+pip install pandas==2.2.3
+pip install PyYAML==6.0.1
+pip install scikit_learn==1.0.1
+pip install seaborn==0.13.2
+pip install Werkzeug==2.2.2
